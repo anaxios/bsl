@@ -139,46 +139,6 @@ bsl_max() {
 
 bsl_abs() { bsl_max "$1" "$((-$1))"; }
 
-bsl_bubble_sort_int() {
-    local fin=true
-    local -n array_bubble_sort_int=$1
-    local array_bubble_sort_int_len=${#array_bubble_sort_int[@]}
-    while true; do
-        for ((i=0;i < ${array_bubble_sort_int_len} - 1; ++i)); do
-            local j=$( bsl_min $((${array_bubble_sort_int_len}-1)) $(($i+1)) )
-            if [[ ${array_bubble_sort_int[j]} -lt ${array_bubble_sort_int[i]} ]]; then
-                local tmp=${array_bubble_sort_int[i]}
-                array_bubble_sort_int[i]=${array_bubble_sort_int[j]}
-                array_bubble_sort_int[j]=$tmp
-                fin=false
-            fi
-        done
-        ((--array_bubble_sort_int_len))
-        if [[ true == $fin ]]; then break; fi
-        fin=true
-    done
-}
-
-bsl_bubble_sort_str() {
-    local fin=true
-    local -n array_bubble_sort_str=$1
-    local array_bubble_sort_str_len=${#array_bubble_sort_str[@]}
-    while true; do
-        for ((i=0;i < ${array_bubble_sort_str_len} - 1; ++i)); do
-            local j=$( bsl_min $((${array_bubble_sort_str_len}-1)) $(($i+1)) )
-            if [[ ${array_bubble_sort_str[j]} < ${array_bubble_sort_str[i]} ]]; then
-                local tmp=${array_bubble_sort_str[i]}
-                array_bubble_sort_str[i]=${array_bubble_sort_str[j]}
-                array_bubble_sort_str[j]=$tmp
-                fin=false
-            fi
-        done
-        ((--array_bubble_sort_str_len))
-        if [[ true == $fin ]]; then break; fi
-        fin=true
-    done
-}
-
 bsl_selection_sort_int() {
     local -n array_selection_sort_int=$1
     local m
