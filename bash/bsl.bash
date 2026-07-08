@@ -6,23 +6,39 @@ bsl_GREEN="\033[0;92m"
 bsl_RESET='\033[0m'
 
 bsl_assert() {
-    echo "TEST: ${FUNCNAME[1]}"
-    if [[ "$1" == "$2" ]]; then
-        echo -e "\033[32m" "    Pass" "\033[0m"
-        return 0
+    local msg="$1"; shift
+    local _test="$1"; shift
+    if ! (test ${_test} ); then
+        bsl_panic "FAIL: $msg in ${FUNCNAME[1]}"
     fi
-    echo -e "\033[31m" "    FAIL" "\033[0m"
-    return 1
+}
+
+_bsl_test_failures=0
+_bsl_test_passes=0
+
+bsl_test_stats() {
+    echo
+    echo -e "${bsl_GREEN}PASSES:${bsl_RESET}   $_bsl_test_passes"
+    echo -e "${bsl_RED}FAILURES:${bsl_RESET} $_bsl_test_failures"
+}
+
+bsl_test() {
+    local _test="$1"; shift
+    #if (test ${_test} ); then
+    if ${_test}; then
+        ((++_bsl_test_passes))
+        echo -e "$bsl_GREEN" "PASS" "$bsl_RESET" "${FUNCNAME[1]}"
+    else
+        ((++_bsl_test_failures))
+        echo -e "$bsl_RED" "FAIL" "$bsl_RESET" "${FUNCNAME[1]}"
+    fi
 }
 
 bsl_bash_version() {
-    local message="$(call_api console version | jq -r '.message')"
-
+    local message="$BASH_VERSION"
     if [[ $message =~ ([0-9]+\.[0-9]+\.[0-9]+) ]]; then
-        local version="${BASH_REMATCH[0]}"
+        echo "${BASH_REMATCH[0]}"
     fi
-
-    echo "$version"
 }
 
 
