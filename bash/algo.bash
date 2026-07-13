@@ -41,6 +41,10 @@ bsl_bash_version() {
     fi
 }
 
+bsl_die() {
+    echo -e "${bsl_RED}ERROR:${bsl_RESET}" "$@" >&2
+    exit 1
+}
 
 
 bsl_panic() {
@@ -69,6 +73,7 @@ bsl_is_int() { [[ "$1" =~ ^-?[0-9]+$ ]]; }
 bsl_is_dir() { [[ -d "$1" ]]; }
 bsl_is_file() { [[ -f "$1" ]]; }
 bsl_is_null() { [[ -z "$1" ]]; }
+bsl_is_not_empty() { [[ -n "$1" ]]; }
 
 bsl_swap() {
     local -n array_swap=$1
